@@ -173,3 +173,33 @@ incertidumbre (`scripts/funcion_transferencia.py`).
   no se interpreta.
 - La HR se informa con la advertencia de la enmienda 2 (respuesta en parte motora
   o preparatoria).
+
+### Enmienda 4 — 11-12-2026 (antes de ejecutar)
+
+**Motivo:** en la enmienda 3, K_s de la PA a nivel de grupo excluyó el 0 por poco,
+mientras que por sujeto no fue significativo. Hay que distinguir "no hay nivel
+sostenido" de "el ruido no deja detectarlo". Además, se añade la comparación entre
+categorías de vídeo, anunciada en la enmienda 1.
+
+**Común:** solo inicio de vídeo; línea base −30 a −5 s; HR, PA y BL.
+
+**A. Nivel sostenido (`scripts/enmienda4.py`, parte A):**
+- Medida: media de Δz entre 30 y 60 s tras el inicio; media por sujeto de sus
+  inicios; media de grupo.
+- Nulo: 1000 repeticiones con pseudoinicios al azar en las pantallas azules
+  (semilla 2027), misma medida. p bilateral respecto a la media del nulo.
+- Se informa la DE del nulo, el mínimo efecto detectable con potencia del 80 %
+  (MDE = 2,8 × DE del nulo) y el cociente nivel sostenido / respuesta transitoria.
+- Si p ≥ 0,05, se informará "no detectado; si existe, es menor que el MDE", no
+  "ausente".
+
+**B. Categorías (parte B):**
+- Por sujeto y categoría (2 vídeos): respuesta transitoria (HR 0–5 s, BL 3–8 s,
+  PA 5–15 s) y nivel sostenido (30–60 s).
+- Friedman entre las 4 categorías.
+- **Contrastes principales:** alta activación (scary + amusing) frente a baja
+  (boring + relaxed) en la respuesta transitoria de **PA** y **BL**, Wilcoxon
+  pareado con corrección de Holm para estos 2 contrastes. El resto es secundario.
+- Relación con el arousal anotado: Spearman dentro de cada sujeto entre el cambio
+  medio de arousal (0–60 s) y la respuesta de cada vídeo; Wilcoxon de las rho.
+- La HR es exploratoria (componente anticipatoria, enmienda 2).
