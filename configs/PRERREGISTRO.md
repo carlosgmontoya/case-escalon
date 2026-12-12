@@ -157,3 +157,19 @@ que M3 no permite.
     picos del mismo signo.
   - **Rama sostenida:** K_s frente a 0, en inicio y final por separado.
 - Los resultados de la enmienda 1 se conservan y se informarán como tales.
+
+### Enmienda 3 — 11-12-2026 (antes de ejecutar)
+
+**Objetivo:** dar la función de transferencia de cada parámetro del PPG con su
+incertidumbre (`scripts/funcion_transferencia.py`).
+- Solo **inicio** de vídeo (el final depende del movimiento según la enmienda 2).
+- Señales HR, PA y BL; línea base −30 a −5 s; ajuste de −10 a 60 s.
+- Modelo principal (la rama sostenida no fue significativa en la enmienda 2):
+  G(s) = K_t·s·e^{−θs} / ((τ1·s+1)(τ2·s+1)), τ2 < τ1, ajustado a la curva promedio
+  de los 30 sujetos. Comprobación: el mismo modelo con rama sostenida K_s/(τ3·s+1).
+- IC 95 % por bootstrap de sujetos (1000 remuestreos, semilla 2027, percentiles)
+  para θ, K_t, τ1, τ2, el pico y el tiempo hasta el pico.
+- Se informa si algún parámetro queda en el límite de su intervalo; en ese caso
+  no se interpreta.
+- La HR se informa con la advertencia de la enmienda 2 (respuesta en parte motora
+  o preparatoria).
