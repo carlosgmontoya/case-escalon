@@ -125,3 +125,35 @@ dentro del vídeo no se modelan.
 
 **Pendiente (enmienda 2, si procede):** comparación de K_t y K_s entre categorías
 de vídeo.
+
+### Enmienda 2 — 11-12-2026 (después de ver las figuras de controles y modelos)
+
+**Motivo:** la figura de controles mostró un pico de EMG del trapecio entre −2 y
+0 s antes del inicio del vídeo. La enmienda 1 no lo detectaba, por un error de
+diseño: el control al azar buscaba el pico entre 0 y 60 s, y la respuesta del EMG
+por evento se medía entre 0 y 5 s. Además, la línea base (−30 a 0 s) incluía ese
+pico. También se vio que HR y BL tienen formas distintas al inicio y al final, lo
+que M3 no permite.
+
+**Cambios (`scripts/enmienda2.py`):**
+- Línea base: **−30 a −5 s** para todas las señales.
+- **Movimiento:** respuesta del EMG de **−5 a +5 s**. En cada sujeto, eventos con
+  EMG por debajo y por encima de su mediana; respuesta del PPG (HR 0–5 s, BL 3–8 s,
+  PA 5–15 s) en cada grupo. Wilcoxon de la respuesta con EMG bajo frente a 0 y
+  pareado EMG bajo frente a alto. **Regla:** si con EMG bajo la respuesta no
+  difiere de 0 (p ≥ 0,05), la señal se declara dependiente del movimiento y su
+  respuesta no se interpreta como autonómica.
+- **Marca de vídeo:** instante del máximo del EMG entre −10 y +10 s en cada
+  evento; se informa mediana, IQR y fracción entre −3 y 0 s. Es descriptivo: un
+  máximo sistemático antes de 0 es compatible con marca retrasada o con
+  anticipación, y no se puede distinguir con estos datos.
+- **Modelos por separado:** inicio y final se ajustan cada uno con
+  y = K_t·g(t−θ) + K_s·(1 − e^{−(t−θ)/τ3}), con g la respuesta de
+  s/((τ1·s+1)(τ2·s+1)) al escalón; θ ∈ [−5, 10] s, resto de límites como en la
+  enmienda 1. Se calculan el pico con signo y el tiempo hasta el pico de la rama
+  transitoria (τ1 y τ2 por separado no se interpretan).
+  - **Linealidad:** pico_inicio + pico_final frente a 0 (Wilcoxon); un sistema
+    lineal da picos de signo opuesto. Se informa también cuántos sujetos tienen
+    picos del mismo signo.
+  - **Rama sostenida:** K_s frente a 0, en inicio y final por separado.
+- Los resultados de la enmienda 1 se conservan y se informarán como tales.

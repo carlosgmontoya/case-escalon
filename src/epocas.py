@@ -30,12 +30,13 @@ def rangos_azules(video):
     return [(i + a, f - b) for i, f in zip(ini, fin) if f - b > i + a]
 
 
-def recortar(x, i):
+def recortar(x, i, base_s=BASE):
+    """Ventana VENTANA alrededor de i, menos la media de la línea base base_s."""
     a, b = int(VENTANA[0] * FS), int(VENTANA[1] * FS)
     if i + a < 0 or i + b > len(x):
         return None
     seg = x[i + a:i + b].copy()
-    base = seg[: int((BASE[1] - BASE[0]) * FS)]
+    base = seg[int((base_s[0] - VENTANA[0]) * FS): int((base_s[1] - VENTANA[0]) * FS)]
     if np.mean(np.isfinite(base)) < 0.5:
         return None
     return seg - np.nanmean(base)
