@@ -18,7 +18,7 @@ for n in range(1, 31):
     t0 = time.time()
     d = procesar_sujeto(RAIZ, n)
     np.savez_compressed(SALIDA / f"sub_{n}.npz", **d)
-    validos = {k: 100 * np.mean(np.isfinite(d[k])) for k in ("eda", "hr", "pa", "bl", "skt", "arousal")}
+    validos = {k: 100 * np.mean(np.isfinite(d[k])) for k in ("eda", "hr", "pa", "bl", "skt", "mov", "arousal")}
     print(f"sub_{n:>2}: {len(d['t']) / 4 / 60:5.1f} min | válido %: "
           + " ".join(f"{k}={v:5.1f}" for k, v in validos.items())
           + f" | latidos descartados {100 * d['descartados_pa']:4.1f}% | {time.time() - t0:4.1f} s",

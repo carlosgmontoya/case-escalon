@@ -6,6 +6,7 @@ Señales que devuelve, todas en una rejilla común de 4 Hz:
   pa    : amplitud de cada pulso del PPG (unidades del sensor)
   bl    : línea base del pulso (nivel medio de cada latido, sin filtro paso alto)
   skt   : temperatura de la piel (°C), paso bajo 0,5 Hz
+  mov   : envolvente del EMG del trapecio (control de movimiento)
   arousal, valence : anotaciones del joystick (0,5 a 9,5)
   video : ID del vídeo en cada muestra
 """
@@ -31,7 +32,7 @@ def categoria(id_video):
 def leer_sujeto(raiz, n):
     """raiz = carpeta 'interpolated'. Devuelve (fisiológicas, anotaciones)."""
     fis = pd.read_csv(f"{raiz}/physiological/sub_{n}.csv",
-                      usecols=["daqtime", "bvp", "gsr", "skt", "video"])
+                      usecols=["daqtime", "bvp", "gsr", "skt", "emg_trap", "video"])
     ann = pd.read_csv(f"{raiz}/annotations/sub_{n}.csv")
     return fis, ann
 
@@ -105,6 +106,11 @@ def procesar_sujeto(raiz, n):
     # Temperatura: paso bajo 0,5 Hz
     skt = np.interp(t_rej, t_s, _paso_bajo(fis["skt"].to_numpy(float), 0.5, FS_RAW))
 
+    # EMG del trapecio: banda 20-450 Hz, rectificado, paso bajo 1 Hz (envolvente)
+    sos = signal.butter(4, [20, 450], btype="band", fs=FS_RAW, output="sos")
+    emg = np.abs(signal.sosfiltfilt(sos, fis["emg_trap"].to_numpy(float)))
+    mov = np.interp(t_rej, t_s, _paso_bajo(emg, 1.0, FS_RAW))
+
     # PPG: latidos -> HR, PA, BL
     t_lat, lat = latidos(fis["bvp"].to_numpy(float))
     ppg = {k: a_rejilla(t_lat, v, t_rej) for k, v in lat.items()}
@@ -120,6 +126,6 @@ def procesar_sujeto(raiz, n):
     val = np.interp(t_rej, t_ann, ann["valence"].to_numpy(float), left=np.nan, right=np.nan)
 
     return {"t": t_rej, "eda": eda, "hr": ppg["hr"], "pa": ppg["pa"], "bl": ppg["bl"],
-            "skt": skt, "arousal": aro, "valence": val, "video": video,
+            "skt": skt, "mov": mov, "arousal": aro, "valence": val, "video": video,
             "descartados_hr": descartados["hr"], "descartados_pa": descartados["pa"],
             "descartados_bl": descartados["bl"]}
